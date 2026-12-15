@@ -1,33 +1,62 @@
 # MJ Agentic Transformation Intelligence
 
-54 independent Markdown skills for UiPath Autopilot. Use them to assess automation changes, investigate exceptions and compare business outcomes. Each skill works from the evidence you supply.
+![54 skills for UiPath Autopilot. Examples show 3 excess invoice units, 25% decision drift and $1.50 per successful case.](assets/skills.gif)
 
-## Start with one skill
+**54 standalone skills for UiPath Autopilot** · [Quick start](#quick-start) · [Browse by task](#browse-by-task) · [Validation](#validation) · [MIT license](LICENSE)
 
-1. Open the skill below and download its raw SKILL.md file.
-2. In UiPath Studio Web open your project, then choose Autopilot → Settings → Skills → Import. Select the file and verify the switch is on.
-3. Start a new conversation. Name the skill explicitly and supply redacted records. Check that Autopilot loads the requested skill.
+Find invoice discrepancies, measure changes in agent decisions and estimate automation costs using your own records. Each skill is a single Markdown file. No Python installation or API key is required by the skills.
 
-> Use mj-three-way-match-analysis. PO line 7 orders 60 units. Receipts total 52, reversals are 4, prior invoices cover 11 and the new invoice bills 40. Quantity tolerance is zero. Show the remaining available quantity and any excess.
+## Quick start
 
-The calculation should show 37 units available and 3 units overbilled. No posting or approval is authorized.
+1. Open [Three-way match analysis](skills/mj-three-way-match-analysis/SKILL.md) and select **Download raw file**.
+2. In a UiPath Studio Web project, choose **Autopilot → Settings → Skills → Import**. Select the downloaded `SKILL.md` and check that it’s enabled.
+3. Start a new conversation and paste this synthetic example.
 
-[UiPath custom skills guide](https://docs.uipath.com/autopilot/other/latest/user-guide/custom-skills) · [Test results](#validation)
+```text
+Use mj-three-way-match-analysis for PO line 7.
+Ordered 60 units. Received 52. Reversed 4. Previously billed 11.
+The new invoice bills 40 units. Quantity tolerance is zero.
+Show the available quantity, any excess and the next review step.
+```
 
-## Validation
+**Expected result** · 52 received − 4 reversed − 11 previously billed = **37 available**. The invoice exceeds that by **3 units**. Flag it for review.
 
-The original 54 ZIPs imported and loaded successfully in Studio Web Autopilot. In five batches of synthetic cases in one conversation, 48 of 54 initial answers met the primary evaluation criterion. Six needed clarification. All six passed the clarified cases and six additional scenarios. These were named invocations, with manual review of the key decision or number.
+Once you’ve tried the example, use redacted records and check the source evidence before acting. The skills provide analysis and recommendations. They do not post transactions or deploy robots.
 
-This edition strengthens those six procedures and removes references to external scripts. Local checks cover metadata, procedure presence, examples and links. The prior live results apply to the original prompts. Automatic selection, production integrations and independent-session reliability remain unverified.
+[Download the full collection](https://github.com/MJ-Tech-Nexus/mj-agentic-transformation-intelligence/archive/refs/heads/main.zip) · [UiPath import guide](https://docs.uipath.com/autopilot/other/latest/user-guide/custom-skills)
 
-|Revised skill|What the retest established|
-|---|---|
-|mj-human-decision-mining|Repeated saves collapsed to one decision per resolved case|
-|mj-confidence-calibrator|Weighted calibration error of 24%, then 5% on new data|
-|mj-agent-reliability-score|Reliability bounds of 80–90%, then 70–80%|
-|mj-dependency-impact|Changed roots separated from downstream consumers|
-|mj-reconciliation-intelligence|No confirmed matches for ambiguous debit or credit pairs|
-|mj-power-automate-assessment|Positive and negative tests for skipped and timeout conditions|
+## Browse by task
+
+| I want to… | Category | Skills |
+|---|---|---:|
+| Find steps that require human judgment | [Transformation](#transformation) | 7 |
+| Check drift, consistency and confidence | [Agent reliability](#agent-reliability) | 7 |
+| Compare spend per successful transaction | [Cost optimization](#cost-optimization) | 8 |
+| Discover duplicate workflows and shared dependencies | [Portfolio](#portfolio) | 8 |
+| Forecast workload and backlog | [Operations](#operations) | 4 |
+| Investigate supplier invoices and reconcile payments | [Finance](#finance) | 8 |
+| Measure savings against the business case | [Value realization](#value-realization) | 6 |
+| Check migration effort and business outcomes | [Migration](#migration) | 6 |
+
+<details>
+<summary><strong>Two more prompts to try</strong></summary>
+
+```text
+Use mj-agent-drift-detector. Two versions processed 16 identical inputs.
+Four labels changed. Five additional cases have no pair.
+Report the drift rate and exclusions.
+```
+
+Expected result · **25%** of paired decisions changed. Exclude the five unpaired cases. Correctness requires reference labels.
+
+```text
+Use mj-automation-unit-economics. Total cost was $90 for 75 distinct
+attempted cases. 60 succeeded. Calculate both unit costs.
+```
+
+Expected result · **$1.50 per success** and **$1.20 per attempted case**.
+
+</details>
 
 ## Transformation
 
@@ -123,4 +152,27 @@ This edition strengthens those six procedures and removes references to external
 |[mj-migration-effort-estimator](skills/mj-migration-effort-estimator/SKILL.md)|Estimate conversion effort from measured migration history|
 |[mj-migration-parity-validator](skills/mj-migration-parity-validator/SKILL.md)|Verify business outcome parity across source and target runs|
 
-Independent community project by Manikandan J · MJ-Tech-Nexus. No UiPath endorsement is implied.
+## Validation
+
+The original 54 ZIPs imported and loaded successfully in Studio Web Autopilot. In five batches of synthetic cases in one conversation, 48 of 54 initial answers met the primary evaluation criterion. Six needed clarification. All six passed the clarified cases and six additional scenarios. These were named invocations, with manual review of the key decision or number.
+
+This edition strengthens those six procedures and removes references to external scripts. Local checks cover metadata, procedure presence, examples and links. The prior live results apply to the original prompts. Automatic selection, production integrations and independent-session reliability remain unverified.
+
+|Revised skill|What the retest established|
+|---|---|
+|mj-human-decision-mining|Repeated saves collapsed to one decision per resolved case|
+|mj-confidence-calibrator|Weighted calibration error of 24%, then 5% on new data|
+|mj-agent-reliability-score|Reliability bounds of 80–90%, then 70–80%|
+|mj-dependency-impact|Changed roots separated from downstream consumers|
+|mj-reconciliation-intelligence|No confirmed matches for ambiguous debit or credit pairs|
+|mj-power-automate-assessment|Positive and negative tests for skipped and timeout conditions|
+
+## Contribute
+
+Found a case where a skill missed something? [Open an issue](https://github.com/MJ-Tech-Nexus/mj-agentic-transformation-intelligence/issues/new) with the skill name, synthetic input, expected outcome and actual response. Please keep customer data and credentials out of public issues.
+
+If a skill helped you, **star this repository** so you can find it again.
+
+Built by **Manikandan J | PowerofMJ** · [MJ-Tech-Nexus](https://github.com/MJ-Tech-Nexus) · [MIT](LICENSE)
+
+Independent community project. No UiPath endorsement is implied.
