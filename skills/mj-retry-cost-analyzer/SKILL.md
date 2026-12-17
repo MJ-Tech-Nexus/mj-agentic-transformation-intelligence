@@ -11,10 +11,10 @@ Use logical action IDs, attempt sequence, final result and billed amounts. Ident
 
 ## Procedure
 
-1. Order by action and sequence.
-2. Exclude normal multi-step calls.
-3. Sum attempts after the first and split recovered versus abandoned work.
-4. Report retry spend share.
+1. Group by business operation and logical action. Deduplicate event IDs and sort by attempt sequence. Do not count normal multi-step calls as retries.
+2. Require evidence of the initial attempt or explicit retry markers. Separate ambiguous costs, missing prices and incomplete histories.
+3. Sum confirmed retry spend by currency. Separate recovered, abandoned and unresolved outcomes using terminal evidence.
+4. Divide retry spend by all attempt spend for the same complete cohort and currency. Mark zero denominators or incomplete totals undefined.
 
 ## Deliverable
 
@@ -27,5 +27,7 @@ Use exact decimals for costs and show units. Keep currencies separate unless sup
 Input — Attempts costing 4, 3 and 2
 
 Expected — 5 retry cost out of 9.
+
+Boundary check — Two different actions each at attempt one incur zero retry spend. An unnumbered partial history is unverified.
 
 Negative check — When the source records are absent, mark the conclusion unverified and list missing inputs. Do not report the example as a real finding.
