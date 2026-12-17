@@ -11,9 +11,9 @@ Use paired case IDs, labels, versions and reference outcomes. Identify the repor
 
 ## Procedure
 
-1. Join identical cases by ID and input revision.
-2. Count changed labels, corrected errors and new errors separately.
-3. Report pairs excluded and distinguish changed case mix from behavior.
+1. Pair baseline and candidate by case ID and input revision. Collapse exact event duplicates and quarantine ambiguous keys before joining. Report unmatched records on both sides.
+2. Divide changed labels by comparable pairs. Exclude missing labels and report counts. With zero pairs the rate is undefined.
+3. Count corrected and newly incorrect decisions only on pairs with independent ground truth. Report changes in case mix separately.
 
 ## Deliverable
 
@@ -26,5 +26,7 @@ Use exact decimals for costs and show units. Keep currencies separate unless sup
 Input — Two of ten labels change
 
 Expected — 20% disagreement, accuracy unknown without truth.
+
+Boundary check — Two conflicting candidate labels for the only baseline key yield zero comparable pairs and undefined drift.
 
 Negative check — When the source records are absent, mark the conclusion unverified and list missing inputs. Do not report the example as a real finding.

@@ -1,8 +1,8 @@
 # MJ Agentic Transformation Intelligence
 
-![54 skills for UiPath Autopilot. Examples show 3 excess invoice units, 25% decision drift and $1.50 per successful case.](assets/skills.gif)
+![Original 54 skills for UiPath Autopilot. Examples show 3 excess invoice units, 25% decision drift and $1.50 per successful case.](assets/skills.gif)
 
-**54 standalone skills for UiPath Autopilot** · [Quick start](#quick-start) · [Browse by task](#browse-by-task) · [Validation](#validation) · [MIT license](LICENSE)
+**78 standalone skills for UiPath Autopilot** · [Quick start](#quick-start) · [Browse by task](#browse-by-task) · [Validation](#validation) · [MIT license](LICENSE)
 
 Find invoice discrepancies, measure changes in agent decisions and estimate automation costs using your own records. Each skill is a single Markdown file. No Python installation or API key is required by the skills.
 
@@ -37,6 +37,9 @@ Once you’ve tried the example, use redacted records and check the source evide
 | Investigate supplier invoices and reconcile payments | [Finance](#finance) | 8 |
 | Measure savings against the business case | [Value realization](#value-realization) | 6 |
 | Check migration effort and business outcomes | [Migration](#migration) | 6 |
+| Inspect agent waits, memory, permissions and exits | [Agent runtime assurance](#agent-runtime-assurance) | 12 |
+| Check retries, recovery and failure scenarios | [Transaction resilience](#transaction-resilience) | 6 |
+| Review configuration, recovery objectives and releases | [Operational assurance](#operational-assurance) | 6 |
 
 <details>
 <summary><strong>Two more prompts to try</strong></summary>
@@ -152,11 +155,55 @@ Expected result · **$1.50 per success** and **$1.20 per attempted case**.
 |[mj-migration-effort-estimator](skills/mj-migration-effort-estimator/SKILL.md)|Estimate conversion effort from measured migration history|
 |[mj-migration-parity-validator](skills/mj-migration-parity-validator/SKILL.md)|Verify business outcome parity across source and target runs|
 
+## Agent runtime assurance
+
+|Skill|Purpose|
+|---|---|
+|[mj-multi-agent-deadlock-detector](skills/mj-multi-agent-deadlock-detector/SKILL.md)|Detect blocked agents waiting on each other|
+|[mj-circular-delegation-detector](skills/mj-circular-delegation-detector/SKILL.md)|Find delegation cycles in agent call chains|
+|[mj-infinite-execution-loop-detector](skills/mj-infinite-execution-loop-detector/SKILL.md)|Find repeated execution without measurable progress|
+|[mj-agent-handoff-failure-analyzer](skills/mj-agent-handoff-failure-analyzer/SKILL.md)|Locate failed transfers between agents|
+|[mj-agent-delegation-depth-validator](skills/mj-agent-delegation-depth-validator/SKILL.md)|Check nested delegation against a depth limit|
+|[mj-agent-memory-integrity](skills/mj-agent-memory-integrity/SKILL.md)|Check memory freshness, scope and provenance|
+|[mj-agent-memory-contradiction-detector](skills/mj-agent-memory-contradiction-detector/SKILL.md)|Find incompatible facts in agent memory|
+|[mj-agent-context-contamination-detector](skills/mj-agent-context-contamination-detector/SKILL.md)|Trace unauthorized context entering agent prompts|
+|[mj-agent-authority-boundary-validator](skills/mj-agent-authority-boundary-validator/SKILL.md)|Check tool use and delegated permissions|
+|[mj-agent-execution-termination-validator](skills/mj-agent-execution-termination-validator/SKILL.md)|Validate run exits and stop conditions|
+|[mj-multi-agent-transaction-integrity](skills/mj-multi-agent-transaction-integrity/SKILL.md)|Reconcile business effects across multiple agents|
+|[mj-agent-recovery-path-validator](skills/mj-agent-recovery-path-validator/SKILL.md)|Validate recovery routes from failed agent steps|
+
+## Transaction resilience
+
+|Skill|Purpose|
+|---|---|
+|[mj-idempotency-validator](skills/mj-idempotency-validator/SKILL.md)|Review XAML and retry paths for duplicate writes|
+|[mj-transaction-recovery-intelligence](skills/mj-transaction-recovery-intelligence/SKILL.md)|Triage incomplete transactions after an outage|
+|[mj-transaction-compensation-designer](skills/mj-transaction-compensation-designer/SKILL.md)|Design compensating actions for partial commits|
+|[mj-selector-resilience-analyzer](skills/mj-selector-resilience-analyzer/SKILL.md)|Assess selector stability across UI versions|
+|[mj-automation-chaos-engineering](skills/mj-automation-chaos-engineering/SKILL.md)|Design isolated failure tests for automation workflows|
+|[mj-production-incident-replay](skills/mj-production-incident-replay/SKILL.md)|Reconstruct an incident as an offline replay plan|
+
+## Operational assurance
+
+|Skill|Purpose|
+|---|---|
+|[mj-environment-configuration-drift](skills/mj-environment-configuration-drift/SKILL.md)|Compare UiPath environment configuration against an approved baseline|
+|[mj-disaster-recovery-readiness](skills/mj-disaster-recovery-readiness/SKILL.md)|Assess recovery evidence against RTO and RPO|
+|[mj-human-review-effectiveness](skills/mj-human-review-effectiveness/SKILL.md)|Measure human review quality and overrides|
+|[mj-automation-data-lineage](skills/mj-automation-data-lineage/SKILL.md)|Trace a business field through workflow transformations|
+|[mj-business-rule-conflict-detector](skills/mj-business-rule-conflict-detector/SKILL.md)|Find incompatible rules across automation projects|
+|[mj-automation-release-readiness](skills/mj-automation-release-readiness/SKILL.md)|Evaluate deployment gates from release evidence|
+
 ## Validation
+
+The 24 additions and the revised drift, retry cost and capacity skills have synthetic checks. Their current versions have not been tested in Studio Web. For each imported skill, run the example, its boundary or negative case and an empty-input request in separate chats. Verify calculations and source references. The historical results below do not cover these revisions.
+
+### Historical results
+
 
 The original 54 ZIPs imported and loaded successfully in Studio Web Autopilot. In five batches of synthetic cases in one conversation, 48 of 54 initial answers met the primary evaluation criterion. Six needed clarification. All six passed the clarified cases and six additional scenarios. These were named invocations, with manual review of the key decision or number.
 
-This edition strengthens those six procedures and removes references to external scripts. Local checks cover metadata, procedure presence, examples and links. The prior live results apply to the original prompts. Automatic selection, production integrations and independent-session reliability remain unverified.
+The earlier revision strengthened those six procedures and removes references to external scripts. Local checks cover metadata, procedure presence, examples and links. The prior live results apply to the original prompts. Automatic selection, production integrations and independent-session reliability remain unverified.
 
 |Revised skill|What the retest established|
 |---|---|

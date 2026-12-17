@@ -11,10 +11,9 @@ Use interval arrivals, available robot minutes, backlog and service times. Ident
 
 ## Procedure
 
-1. For homogeneous jobs floor available minutes divided by minutes per job.
-2. Carry positive backlog into next interval.
-3. Split incompatible pools.
-4. State assumptions on interruptions and partial work.
+1. For each compatible pool and interval, sum floor(available minutes per robot / minutes per job) across robots for indivisible jobs that must finish in the interval. Require positive durations and nonnegative counts. Deduct downtime once.
+2. Add arrivals to opening backlog. Completions are the smaller of demand and capacity. Carry unmet demand forward without double-counting arrivals.
+3. State arrival timing assumptions. If work spans intervals, track remaining work per robot or request it. Do not pool idle fragments across robots or assign one robot to concurrent pools.
 
 ## Deliverable
 
@@ -27,5 +26,7 @@ Use exact decimals for costs and show units. Keep currencies separate unless sup
 Input — 12 arrivals plus 3 pending with 60 minutes at 5 per job
 
 Expected — 3 pending.
+
+Boundary check — Two robots with four minutes each cannot complete one indivisible five-minute job in that interval.
 
 Negative check — When the source records are absent, mark the conclusion unverified and list missing inputs. Do not report the example as a real finding.
